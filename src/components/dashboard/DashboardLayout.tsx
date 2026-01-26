@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react'
 import DashboardHeader from './DashboardHeader'
-import Sidebar from './Sidebar'
+import Sidebar from '../Sidebar'
 import PurchaseRequestTable from './PurchaseRequestTable'
 import { purchaseRequestData } from '@/data/purchaseRequests'
 

@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import DashboardHeader from '@/components/dashboard/DashboardHeader'
-import Sidebar from '@/components/dashboard/Sidebar'
+import Sidebar from '@/components/Sidebar'
 import {
   Users,
   Package,

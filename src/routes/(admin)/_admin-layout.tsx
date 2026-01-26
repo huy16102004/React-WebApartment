@@ -1,6 +1,6 @@
 import { Outlet, createFileRoute, redirect } from '@tanstack/react-router'
 import DashboardHeader from '@/components/dashboard/DashboardHeader'
-import Sidebar from '@/components/dashboard/Sidebar'
+import Sidebar from '@/components/Sidebar'
 
 export const Route = createFileRoute('/(admin)/_admin-layout')({
   beforeLoad: () => {
