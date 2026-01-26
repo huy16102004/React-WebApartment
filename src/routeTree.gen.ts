@@ -9,19 +9,60 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as adminIndexRouteImport } from './routes/(admin)/index'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
+import { Route as adminDashboardRouteImport } from './routes/(admin)/dashboard'
+import { Route as adminAdminLayoutRouteImport } from './routes/(admin)/_admin-layout'
+import { Route as adminProductsIndexRouteImport } from './routes/(admin)/products/index'
+import { Route as adminApartmentsIndexRouteImport } from './routes/(admin)/apartments/index'
 import { Route as DemoFormSimpleRouteImport } from './routes/demo/form.simple'
 import { Route as DemoFormAddressRouteImport } from './routes/demo/form.address'
+import { Route as adminProductsFormRouteImport } from './routes/(admin)/products/form'
+import { Route as adminApartmentsFormRouteImport } from './routes/(admin)/apartments/form'
+import { Route as adminApartmentsIdIndexRouteImport } from './routes/(admin)/apartments/$id/index'
+import { Route as adminApartmentsComponentsDeleteDialogRouteImport } from './routes/(admin)/apartments/_components/delete-dialog'
+import { Route as adminApartmentsComponentsApartmentFormRouteImport } from './routes/(admin)/apartments/_components/apartment-form'
+import { Route as adminApartmentsIdEditRouteImport } from './routes/(admin)/apartments/$id/edit'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const adminIndexRoute = adminIndexRouteImport.update({
+  id: '/(admin)/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
   id: '/demo/tanstack-query',
   path: '/demo/tanstack-query',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const adminDashboardRoute = adminDashboardRouteImport.update({
+  id: '/(admin)/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const adminAdminLayoutRoute = adminAdminLayoutRouteImport.update({
+  id: '/(admin)/_admin-layout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const adminProductsIndexRoute = adminProductsIndexRouteImport.update({
+  id: '/(admin)/products/',
+  path: '/products/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const adminApartmentsIndexRoute = adminApartmentsIndexRouteImport.update({
+  id: '/(admin)/apartments/',
+  path: '/apartments/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoFormSimpleRoute = DemoFormSimpleRouteImport.update({
@@ -34,57 +75,187 @@ const DemoFormAddressRoute = DemoFormAddressRouteImport.update({
   path: '/demo/form/address',
   getParentRoute: () => rootRouteImport,
 } as any)
+const adminProductsFormRoute = adminProductsFormRouteImport.update({
+  id: '/(admin)/products/form',
+  path: '/products/form',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const adminApartmentsFormRoute = adminApartmentsFormRouteImport.update({
+  id: '/(admin)/apartments/form',
+  path: '/apartments/form',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const adminApartmentsIdIndexRoute = adminApartmentsIdIndexRouteImport.update({
+  id: '/(admin)/apartments/$id/',
+  path: '/apartments/$id/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const adminApartmentsComponentsDeleteDialogRoute =
+  adminApartmentsComponentsDeleteDialogRouteImport.update({
+    id: '/(admin)/apartments/_components/delete-dialog',
+    path: '/apartments/delete-dialog',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const adminApartmentsComponentsApartmentFormRoute =
+  adminApartmentsComponentsApartmentFormRouteImport.update({
+    id: '/(admin)/apartments/_components/apartment-form',
+    path: '/apartments/apartment-form',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const adminApartmentsIdEditRoute = adminApartmentsIdEditRouteImport.update({
+  id: '/(admin)/apartments/$id/edit',
+  path: '/apartments/$id/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/login': typeof LoginRoute
+  '/dashboard': typeof adminDashboardRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/': typeof adminIndexRoute
+  '/apartments/form': typeof adminApartmentsFormRoute
+  '/products/form': typeof adminProductsFormRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
+  '/apartments': typeof adminApartmentsIndexRoute
+  '/products': typeof adminProductsIndexRoute
+  '/apartments/$id/edit': typeof adminApartmentsIdEditRoute
+  '/apartments/apartment-form': typeof adminApartmentsComponentsApartmentFormRoute
+  '/apartments/delete-dialog': typeof adminApartmentsComponentsDeleteDialogRoute
+  '/apartments/$id': typeof adminApartmentsIdIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/login': typeof LoginRoute
+  '/dashboard': typeof adminDashboardRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/': typeof adminIndexRoute
+  '/apartments/form': typeof adminApartmentsFormRoute
+  '/products/form': typeof adminProductsFormRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
+  '/apartments': typeof adminApartmentsIndexRoute
+  '/products': typeof adminProductsIndexRoute
+  '/apartments/$id/edit': typeof adminApartmentsIdEditRoute
+  '/apartments/apartment-form': typeof adminApartmentsComponentsApartmentFormRoute
+  '/apartments/delete-dialog': typeof adminApartmentsComponentsDeleteDialogRoute
+  '/apartments/$id': typeof adminApartmentsIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/login': typeof LoginRoute
+  '/(admin)/_admin-layout': typeof adminAdminLayoutRoute
+  '/(admin)/dashboard': typeof adminDashboardRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/(admin)/': typeof adminIndexRoute
+  '/(admin)/apartments/form': typeof adminApartmentsFormRoute
+  '/(admin)/products/form': typeof adminProductsFormRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
+  '/(admin)/apartments/': typeof adminApartmentsIndexRoute
+  '/(admin)/products/': typeof adminProductsIndexRoute
+  '/(admin)/apartments/$id/edit': typeof adminApartmentsIdEditRoute
+  '/(admin)/apartments/_components/apartment-form': typeof adminApartmentsComponentsApartmentFormRoute
+  '/(admin)/apartments/_components/delete-dialog': typeof adminApartmentsComponentsDeleteDialogRoute
+  '/(admin)/apartments/$id/': typeof adminApartmentsIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
+    | '/about'
+    | '/login'
+    | '/dashboard'
     | '/demo/tanstack-query'
+    | '/'
+    | '/apartments/form'
+    | '/products/form'
     | '/demo/form/address'
     | '/demo/form/simple'
+    | '/apartments'
+    | '/products'
+    | '/apartments/$id/edit'
+    | '/apartments/apartment-form'
+    | '/apartments/delete-dialog'
+    | '/apartments/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/demo/tanstack-query' | '/demo/form/address' | '/demo/form/simple'
+  to:
+    | '/about'
+    | '/login'
+    | '/dashboard'
+    | '/demo/tanstack-query'
+    | '/'
+    | '/apartments/form'
+    | '/products/form'
+    | '/demo/form/address'
+    | '/demo/form/simple'
+    | '/apartments'
+    | '/products'
+    | '/apartments/$id/edit'
+    | '/apartments/apartment-form'
+    | '/apartments/delete-dialog'
+    | '/apartments/$id'
   id:
     | '__root__'
-    | '/'
+    | '/about'
+    | '/login'
+    | '/(admin)/_admin-layout'
+    | '/(admin)/dashboard'
     | '/demo/tanstack-query'
+    | '/(admin)/'
+    | '/(admin)/apartments/form'
+    | '/(admin)/products/form'
     | '/demo/form/address'
     | '/demo/form/simple'
+    | '/(admin)/apartments/'
+    | '/(admin)/products/'
+    | '/(admin)/apartments/$id/edit'
+    | '/(admin)/apartments/_components/apartment-form'
+    | '/(admin)/apartments/_components/delete-dialog'
+    | '/(admin)/apartments/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  LoginRoute: typeof LoginRoute
+  adminAdminLayoutRoute: typeof adminAdminLayoutRoute
+  adminDashboardRoute: typeof adminDashboardRoute
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
+  adminIndexRoute: typeof adminIndexRoute
+  adminApartmentsFormRoute: typeof adminApartmentsFormRoute
+  adminProductsFormRoute: typeof adminProductsFormRoute
   DemoFormAddressRoute: typeof DemoFormAddressRoute
   DemoFormSimpleRoute: typeof DemoFormSimpleRoute
+  adminApartmentsIndexRoute: typeof adminApartmentsIndexRoute
+  adminProductsIndexRoute: typeof adminProductsIndexRoute
+  adminApartmentsIdEditRoute: typeof adminApartmentsIdEditRoute
+  adminApartmentsComponentsApartmentFormRoute: typeof adminApartmentsComponentsApartmentFormRoute
+  adminApartmentsComponentsDeleteDialogRoute: typeof adminApartmentsComponentsDeleteDialogRoute
+  adminApartmentsIdIndexRoute: typeof adminApartmentsIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/': {
+      id: '/(admin)/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof adminIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/tanstack-query': {
@@ -92,6 +263,34 @@ declare module '@tanstack/react-router' {
       path: '/demo/tanstack-query'
       fullPath: '/demo/tanstack-query'
       preLoaderRoute: typeof DemoTanstackQueryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/dashboard': {
+      id: '/(admin)/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof adminDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/_admin-layout': {
+      id: '/(admin)/_admin-layout'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof adminAdminLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/products/': {
+      id: '/(admin)/products/'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof adminProductsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/apartments/': {
+      id: '/(admin)/apartments/'
+      path: '/apartments'
+      fullPath: '/apartments'
+      preLoaderRoute: typeof adminApartmentsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/form/simple': {
@@ -108,14 +307,70 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoFormAddressRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(admin)/products/form': {
+      id: '/(admin)/products/form'
+      path: '/products/form'
+      fullPath: '/products/form'
+      preLoaderRoute: typeof adminProductsFormRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/apartments/form': {
+      id: '/(admin)/apartments/form'
+      path: '/apartments/form'
+      fullPath: '/apartments/form'
+      preLoaderRoute: typeof adminApartmentsFormRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/apartments/$id/': {
+      id: '/(admin)/apartments/$id/'
+      path: '/apartments/$id'
+      fullPath: '/apartments/$id'
+      preLoaderRoute: typeof adminApartmentsIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/apartments/_components/delete-dialog': {
+      id: '/(admin)/apartments/_components/delete-dialog'
+      path: '/apartments/delete-dialog'
+      fullPath: '/apartments/delete-dialog'
+      preLoaderRoute: typeof adminApartmentsComponentsDeleteDialogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/apartments/_components/apartment-form': {
+      id: '/(admin)/apartments/_components/apartment-form'
+      path: '/apartments/apartment-form'
+      fullPath: '/apartments/apartment-form'
+      preLoaderRoute: typeof adminApartmentsComponentsApartmentFormRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/apartments/$id/edit': {
+      id: '/(admin)/apartments/$id/edit'
+      path: '/apartments/$id/edit'
+      fullPath: '/apartments/$id/edit'
+      preLoaderRoute: typeof adminApartmentsIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  LoginRoute: LoginRoute,
+  adminAdminLayoutRoute: adminAdminLayoutRoute,
+  adminDashboardRoute: adminDashboardRoute,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
+  adminIndexRoute: adminIndexRoute,
+  adminApartmentsFormRoute: adminApartmentsFormRoute,
+  adminProductsFormRoute: adminProductsFormRoute,
   DemoFormAddressRoute: DemoFormAddressRoute,
   DemoFormSimpleRoute: DemoFormSimpleRoute,
+  adminApartmentsIndexRoute: adminApartmentsIndexRoute,
+  adminProductsIndexRoute: adminProductsIndexRoute,
+  adminApartmentsIdEditRoute: adminApartmentsIdEditRoute,
+  adminApartmentsComponentsApartmentFormRoute:
+    adminApartmentsComponentsApartmentFormRoute,
+  adminApartmentsComponentsDeleteDialogRoute:
+    adminApartmentsComponentsDeleteDialogRoute,
+  adminApartmentsIdIndexRoute: adminApartmentsIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
