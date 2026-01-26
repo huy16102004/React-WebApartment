@@ -1,20 +1,22 @@
 import { useState } from 'react'
-import { useNavigate, useLocation } from '@tanstack/react-router'
+import { useLocation, useNavigate } from '@tanstack/react-router'
 import {
-  Home,
-  Building2,
-  Users,
-  DollarSign,
-  FileText,
-  Wrench,
   AlertCircle,
-  Settings,
+  Building, 
+  Building2,
+  CheckCircle,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   ClipboardList,
-  CheckCircle,
-  ChevronLeft,
+  DollarSign,
+  FileText,
+  Home,
+  Settings,
+  Users,
+  Wrench,
   Zap,
+  
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -24,10 +26,10 @@ interface NavItem {
   href?: string
   expandable?: boolean
   badge?: number
-  submenu?: { label: string; href?: string }[]
+  submenu?: Array<{ label: string; href?: string }>
 }
 
-const navigationItems: NavItem[] = [
+const navigationItems: Array<NavItem> = [
   {
     icon: Home,
     label: 'Tổng Quan',
@@ -144,11 +146,16 @@ const navigationItems: NavItem[] = [
       { label: 'Nhật Ký Hoạt Động', href: '/activity-logs' },
     ],
   },
+  {
+    icon: Building,
+    label: 'Loại Căn Hộ',
+    href: '/typeapartment',
+  },
 ]
 
 export default function Sidebar() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
-  const [expandedItems, setExpandedItems] = useState<string[]>([])
+  const [expandedItems, setExpandedItems] = useState<Array<string>>([])
   const navigate = useNavigate()
   const location = useLocation()
 

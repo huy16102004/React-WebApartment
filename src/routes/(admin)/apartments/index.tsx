@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 
+
 import { useState } from 'react'
 import {
   Search,
@@ -25,6 +26,7 @@ import {
   Calendar,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
 
 export const Route = createFileRoute('/(admin)/apartments/')({
   component: ApartmentsPage,
@@ -465,7 +467,7 @@ function ApartmentsPage() {
                         </Link>
 
                         {/* Button Delete - GIỮ NGUYÊN button */}
-                        <button
+                        {/* <button
                           onClick={() => {
                             if (
                               confirm(`Xóa căn hộ ${apartment.unitNumber}?`)
@@ -476,7 +478,17 @@ function ApartmentsPage() {
                           className="p-2 text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
                         >
                           <Trash2 size={18} />
-                        </button>
+                        </button> */}
+                        <Button
+                          onClick={() => {
+                            if (
+                              confirm(`Xóa căn hộ ${apartment.unitNumber}?`)
+                            ) {
+                              console.log('Delete:', apartment.id)
+                            }
+                          } }>
+                          <Trash2 size={18} />
+                        </Button>                     
                       </div>
                     </td>
                   </tr>

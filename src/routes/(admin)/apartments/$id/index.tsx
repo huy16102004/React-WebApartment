@@ -1,24 +1,24 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import {  Link ,createFileRoute} from '@tanstack/react-router'
 import {
+ AlertCircle,
   ArrowLeft,
-  Edit,
-  Trash2,
-  Home,
-  Building,
-  Maximize,
-  Bed,
   Bath,
-  DollarSign,
+  Bed,
+  Building,
   Calendar,
-  User,
-  Phone,
-  Mail,
-  MapPin,
-  FileText,
-  AlertCircle,
   CheckCircle,
   Clock,
+  DollarSign,
+  Edit,
+  FileText,
+  Home,
+  Mail,
+  MapPin,
+  Maximize,
+  Phone,
   Sidebar,
+  Trash2,
+  User,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
